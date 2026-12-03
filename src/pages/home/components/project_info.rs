@@ -47,9 +47,6 @@ pub fn ProjectInfo() -> impl IntoView {
                 </div>
                 <div class="section-divider"></div>
             </div>
-            <p class="project-card project-text">
-                "截至 2026 年 12 月，在 Alibaba Code 的 34 个仓库有贡献记录，累计发起 179 个合并请求，其中 160 个已合并。"
-            </p>
             <ProjectCard
                 project_title="Quick Tracking"
                 project_tag="数据产品"
