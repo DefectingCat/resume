@@ -46,12 +46,15 @@ pub fn ProjectInfo() -> impl IntoView {
             <ProjectCard
                 project_title="Quick Tracking"
                 project_tag="数据产品"
-                project_stack=vec!["React", "TypeScript", "Ant Design"]
-                project_description="用户行为分析平台，提供埋点管理、分析看板和应用性能监控。"
-                project_duty="前端开发"
+                project_stack=vec!["React", "TypeScript", "Ant Design", "Java"]
+                project_description="用户行为分析平台，提供埋点管理、分析看板、A/B 实验和应用性能监控。"
+                project_duty="前端开发与后端集成"
                 project_duties=vec![
                     "实现 SQL 参数化查询、报表保存和看板 SQL 卡片，修复周期对比中的多分组数据匹配问题",
                     "补齐埋点管理与校验事件及主应用性能上报，完善鸿蒙崩溃分类和告警配置",
+                    "实现 A/B 实验报告的完整 PNG 导出，修复筛选后图表指标为空的问题",
+                    "为 CDP 用户画像接入组织隔离与敏感字段导出控制，修复人群规则编辑与预览的条件回显",
+                    "完成阿里云控制台统一域名路由、日语支持和国内外站 APM 订购适配，改造客户 SSO 登出并配套更新测试环境配置",
                 ]
             />
             <ProjectCard
@@ -64,6 +67,39 @@ pub fn ProjectInfo() -> impl IntoView {
                     "实现数字员工创建向导与入职进度，接入档案同步、创建结果确认和批量技能添加",
                     "开发技能中心目录分页与个人技能管理，支持系统和个人技能挂载，并保护预置技能",
                     "实现多空间管理，接入数字员工权限校验与组织作用域隔离，完善媒体账号授权流程",
+                ]
+            />
+            <ProjectCard
+                project_title="营销自动化"
+                project_tag="投放与触达"
+                project_stack=vec!["React", "TypeScript"]
+                project_description="支持人群筛选、周期投放、国际短信触达及点击分析。"
+                project_duty="前端开发"
+                project_duties=vec![
+                    "开发可拖拽的 7×24 周投放时段选择器，支持排除午休，为排除人群加入绝对与相对时间筛选",
+                    "开发国际短信总览和群发页面，接入主应用菜单权限与发送频控配置",
+                    "实现多短链点击明细导出，开发单图文特效模板，完善预览、链接校验与复制回显",
+                ]
+            />
+            <ProjectCard
+                project_title="LogCloud"
+                project_tag="事件管理"
+                project_stack=vec!["React", "Ant Design"]
+                project_description="日志事件列表与开发计划管理模块。"
+                project_duty="前端维护"
+                project_duties=vec![
+                    "修复事件列表查询参数，按当前事件加载可选代码模板及对应内容",
+                ]
+            />
+            <ProjectCard
+                project_title="Prism Node"
+                project_tag="网络代理工具"
+                project_stack=vec!["Node.js", "TypeScript", "pnpm", "Vitest"]
+                project_description="支持 HTTP/HTTPS 转发及 SOCKS5 上游的网络代理工具。"
+                project_duty="开发与维护"
+                project_duties=vec![
+                    "实现 SOCKS5 上游不可用时的回退处理，完善连接异常处理",
+                    "将运行时从 Bun 迁移到 Node.js，切换到 pnpm 并补充代理转发的单元测试",
                 ]
             />
             <div class="project-company">
