@@ -15,19 +15,14 @@ pub fn ProjectCard(
     view! {
         <div class="project-card">
             <div class="project-header">
-                <div class="project-title">{project_title}</div>
-                <div class="project-category">
-                    {project_tag}
-                </div>
+                <h3 class="project-title">{project_title}</h3>
+                <span class="project-category">{project_tag}</span>
             </div>
-            <div class="project-field">
-                <span class="project-label project-stack-label">"主要技术栈："</span>
-                <div class="project-stack">
-                    {project_stack
-                        .into_iter()
-                        .map(|stack| view! { <Tag>{stack}</Tag> })
-                        .collect::<Vec<_>>()}
-                </div>
+            <div class="project-stack" aria-label="主要技术栈">
+                {project_stack
+                    .into_iter()
+                    .map(|stack| view! { <Tag>{stack}</Tag> })
+                    .collect::<Vec<_>>()}
             </div>
             <div class="project-field">
                 <span class="project-label">"项目描述："</span>

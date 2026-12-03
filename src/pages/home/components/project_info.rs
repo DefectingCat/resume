@@ -2,51 +2,34 @@ use leptos::prelude::*;
 
 use crate::{components::title::Title, pages::home::components::project_card::ProjectCard};
 
-/// Project information in right
 #[component]
 pub fn ProjectInfo() -> impl IntoView {
     view! {
         <div class="experience">
-            <div class="experience-section">
-                <div class="section-divider"></div>
-                <div class="experience-section-title">
-                    <Title>工作经历</Title>
-                </div>
-                <div class="section-divider"></div>
-            </div>
+            <Title>工作经历</Title>
             <div class="job">
-                <div class="job-title">
-                    "软通动力信息技术（集团）股份有限公司"
-                </div>
+                <h3 class="job-title">"软通动力信息技术（集团）股份有限公司"</h3>
                 <div class="job-period">"2025.11.05 - 2027.01.01"</div>
                 <div class="job-description">
                     "参与 Quick Tracking、AI CGO 和营销自动化产品的前端开发与维护，开发分析看板、数字员工与技能管理、国际短信等功能，参与客户 SSO 集成。"
                 </div>
             </div>
             <div class="job">
-                <div class="job-title">视尔信息科技有限公司</div>
+                <h3 class="job-title">视尔信息科技有限公司</h3>
                 <div class="job-period">"2022.02 入职"</div>
                 <div class="job-description">
                     "工作内容：参与公司的主要平台开发与维护，主导平台的前端开发。参与平台的后端新功能开发以及维护。负责公司内部测试服务器以及线上服务器的运维部署工作。负责公司内部 GitLab 的维护以及 CI 搭建。独立开发公司内部工具。"
                 </div>
             </div>
             <div class="job">
-                <div class="job-title">浙深供应链</div>
-                <div class="job-period">
-                    2021.04 - 2021.09
-                </div>
+                <h3 class="job-title">浙深供应链</h3>
+                <div class="job-period">2021.04 - 2021.09</div>
                 <div class="job-description">
                     "工作内容：参与公司主要产品的模块开发，主导 B 端供应链系统的前端开发工作。同时负责公司内部的基础桌面运维。"
                 </div>
             </div>
 
-            <div class="experience-section">
-                <div class="section-divider"></div>
-                <div class="experience-section-title">
-                    <Title>项目经验</Title>
-                </div>
-                <div class="section-divider"></div>
-            </div>
+            <Title>项目经验</Title>
             <ProjectCard
                 project_title="Quick Tracking"
                 project_tag="数据产品"
@@ -106,9 +89,7 @@ pub fn ProjectInfo() -> impl IntoView {
                     "将运行时从 Bun 迁移到 Node.js，切换到 pnpm 并补充代理转发的单元测试",
                 ]
             />
-            <div class="project-company">
-                视尔信息科技有限公司 - 项目
-            </div>
+            <div class="project-company">视尔信息科技有限公司 - 项目</div>
             <ProjectCard
                 project_title="云汇展平台"
                 project_tag="三维实时渲染平台"
