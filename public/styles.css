@@ -1,21 +1,22 @@
 :root {
     color-scheme: light;
-    --canvas: #f2efe9;
-    --paper: #fcfaf6;
-    --surface: #f5f0e8;
-    --text: #413b33;
-    --heading: #29241f;
-    --muted: #685e53;
-    --line: #e4dbcf;
+    --canvas: #f2f2f2;
+    --paper: #fcfcfc;
+    --surface: #f5f5f5;
+    --text: #3e3e3e;
+    --heading: #262626;
+    --muted: #606060;
+    --line: #e2e2e2;
     --accent: #9e472f;
     --focus: #a64e36;
-    --control-background: #fcfaf6;
-    --control-hover: #eee7dd;
-    --control-border: #d6cabc;
-    --download-background: #d97757;
-    --download-hover: #d16d4d;
-    --download-text: #211915;
-    --paper-shadow: 0 10px 28px rgb(49 33 16 / 5%);
+    --control-background: var(--paper);
+    --control-hover: #ededed;
+    --control-border: #d0d0d0;
+    --download-background: #303030;
+    --download-hover: #424242;
+    --download-text: #fafafa;
+    --download-icon: #f0af9b;
+    --paper-shadow: 0 10px 28px rgb(0 0 0 / 5%);
     --content-width: 68rem;
     --content-inset: clamp(1.25rem, 4.35vw, 3.25rem);
     --short-transition: 140ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -23,19 +24,22 @@
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --canvas: #171613;
-    --paper: #201e1b;
-    --surface: #2b2722;
-    --text: #e1d8cb;
-    --heading: #f6efe6;
-    --muted: #b9ada0;
-    --line: #38332d;
+    --canvas: #171717;
+    --paper: #202020;
+    --surface: #282828;
+    --text: #dedede;
+    --heading: #f5f5f5;
+    --muted: #b3b3b3;
+    --line: #383838;
     --accent: #e8a28b;
     --focus: #eea78f;
-    --control-background: #24211d;
-    --control-hover: #332d27;
-    --control-border: #484036;
-    --download-hover: #e58869;
+    --control-background: #242424;
+    --control-hover: #333;
+    --control-border: #484848;
+    --download-background: #dedede;
+    --download-hover: #f0f0f0;
+    --download-text: #242424;
+    --download-icon: #9e472f;
     --paper-shadow: 0 10px 28px rgb(0 0 0 / 14%);
 }
 
@@ -422,6 +426,7 @@ button {
     width: 1.125rem;
     height: 1.125rem;
     flex: none;
+    color: var(--download-icon);
 }
 
 .download-button:active:not(:disabled) {
