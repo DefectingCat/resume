@@ -16,7 +16,7 @@ pub fn ProjectInfo() -> impl IntoView {
             </div>
             <div class="job">
                 <h3 class="job-title">视尔信息科技有限公司</h3>
-                <div class="job-period">"2022.02 入职"</div>
+                <div class="job-period">"2022.02 - 2025.05.12"</div>
                 <div class="job-description">
                     "工作内容：参与公司的主要平台开发与维护，主导平台的前端开发。参与平台的后端新功能开发以及维护。负责公司内部测试服务器以及线上服务器的运维部署工作。负责公司内部 GitLab 的维护以及 CI 搭建。独立开发公司内部工具。"
                 </div>
