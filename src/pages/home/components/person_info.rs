@@ -131,6 +131,7 @@ pub fn ProfileDetails() -> impl IntoView {
             <div class="profile-list">
                 <ul>
                     <li>"拥有良好的代码编写习惯，对代码质量有自我约束。"</li>
+                    <li>"喜欢钻研代码性能优化，追求简洁、易读的实现"</li>
                     <li>
                         "较强的自我驱动学习能力, 乐于钻研学习新技术, 时刻关注行业动态拓展视野"
                     </li>
