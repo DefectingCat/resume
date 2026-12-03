@@ -111,6 +111,12 @@ pub fn ProfileDetails() -> impl IntoView {
                         "对桌面端开发有一定了解，使用 Tauri 开发过桌面端应用"
                     </li>
                     <li>"对计算机基本工作原理有一定了解"</li>
+                    <li>
+                        "主要使用 Codex CLI 和 Claude Code CLI 辅助开发，Pi 作为补充，曾使用 OMP"
+                    </li>
+                    <li>
+                        "日常开发以命令行为主，使用 tmux 管理终端会话，主力代码编辑器为 Vim"
+                    </li>
                 </ul>
             </div>
 
