@@ -40,6 +40,18 @@ pub fn ProjectInfo() -> impl IntoView {
                 </div>
                 <div class="section-divider"></div>
             </div>
+            <ProjectCard
+                project_title="Quick Tracking 与智能营销平台"
+                project_tag="数据产品"
+                project_stack=vec!["React", "TypeScript", "Ant Design"]
+                project_description="截至 2026 年 12 月，在 Alibaba Code 的 34 个仓库有贡献记录，累计发起 179 个合并请求，其中 160 个已合并。"
+                project_duty="前端开发"
+                project_duties=vec![
+                    "实现 SQL 参数化查询、报表保存和看板 SQL 卡片，修复周期对比中的多分组数据匹配问题",
+                    "补齐埋点管理与校验事件及主应用性能上报，完善鸿蒙崩溃分类和告警配置",
+                    "实现智能营销平台的多空间管理，完善媒体账号的数据授权流程",
+                ]
+            />
             <div class="project-company">
                 视尔信息科技有限公司 - 项目
             </div>
