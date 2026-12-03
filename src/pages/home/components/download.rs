@@ -16,7 +16,7 @@ pub fn Download() -> impl IntoView {
     view! {
         <button
             type="button"
-            class="inline-flex gap-x-1.5 justify-center items-center py-2 px-3 w-full text-sm font-semibold text-gray-900 bg-white rounded-md ring-1 ring-inset ring-gray-300 transition-all cursor-pointer dark:ring-gray-600 hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed shadow-xs dark:bg-rua-gray-800 dark:text-word-300 dark:hover:bg-rua-gray-700 dark:disabled:bg-gray-800"
+            class="resume-button download-button"
             id="menu-button"
             aria-expanded="true"
             aria-haspopup="true"
@@ -29,8 +29,7 @@ pub fn Download() -> impl IntoView {
             <img
                 alt="loading"
                 src="/public/svg/loading.svg"
-                class="w-0 h-4 transition-all"
-                class=("w-4", move || download_loading.get())
+                class="download-spinner"
             />
         </button>
     }

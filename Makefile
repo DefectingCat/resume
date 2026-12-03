@@ -16,9 +16,7 @@ release:
 fix:
 	leptosfmt . \
 		&& cargo fix --allow-dirty --all-features \
-		&& cargo fmt \
-		&& cd src/ \
-		&& rustywind --write .
+		&& cargo fmt
 
 clean:
 	cargo clean && rm -rf dist

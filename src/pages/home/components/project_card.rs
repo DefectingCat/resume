@@ -13,31 +13,31 @@ pub fn ProjectCard(
     project_duties: Vec<&'static str>,
 ) -> impl IntoView {
     view! {
-        <div class="mb-4 w-full text-sm">
-            <div class="flex justify-between items-center mb-2 font-semibold">
-                <div class="text-2xl">{project_title}</div>
-                <div class="py-1 px-4 text-xs rounded-full sm:text-sm bg-[#cfffd9] dark:bg-[#888eb3]">
+        <div class="project-card">
+            <div class="project-header">
+                <div class="project-title">{project_title}</div>
+                <div class="project-category">
                     {project_tag}
                 </div>
             </div>
-            <div class="mb-2">
-                <span class="font-semibold leading-[2] sm:leading-0">"主要技术栈："</span>
-                <div class="inline-flex flex-wrap gap-y-2 items-center text-word-100 dark:text-word-500">
+            <div class="project-field">
+                <span class="project-label project-stack-label">"主要技术栈："</span>
+                <div class="project-stack">
                     {project_stack
                         .into_iter()
                         .map(|stack| view! { <Tag>{stack}</Tag> })
                         .collect::<Vec<_>>()}
                 </div>
             </div>
-            <div class="mb-2">
-                <span class="font-semibold">"项目描述："</span>
-                <span class="text-word-100 dark:text-word-500">{project_description}</span>
+            <div class="project-field">
+                <span class="project-label">"项目描述："</span>
+                <span class="project-text">{project_description}</span>
             </div>
-            <div class="mb-1">
-                <span class="font-semibold">"项目职责："</span>
-                <span class="text-word-100 dark:text-word-500">{project_duty}</span>
+            <div class="project-duty">
+                <span class="project-label">"项目职责："</span>
+                <span class="project-text">{project_duty}</span>
             </div>
-            <div class="px-4 text-word-100 dark:text-word-500">
+            <div class="project-duty-list">
                 <ul>
                     {project_duties
                         .into_iter()

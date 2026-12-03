@@ -6,43 +6,41 @@ use crate::{components::title::Title, pages::home::components::project_card::Pro
 #[component]
 pub fn ProjectInfo() -> impl IntoView {
     view! {
-        <div class="flex flex-col items-center text-card-300">
-            // button title
-            <div class="flex justify-center items-center w-full">
-                <div class="h-[2px] bg-hr-100 flex-[1.1] dark:bg-hr-200"></div>
-                <div class="flex-1 mx-4">
+        <div class="experience">
+            <div class="experience-section">
+                <div class="section-divider"></div>
+                <div class="experience-section-title">
                     <Title>工作经历</Title>
                 </div>
-                <div class="h-[2px] bg-hr-100 flex-[1.1] dark:bg-hr-200"></div>
+                <div class="section-divider"></div>
             </div>
-            <div class="mb-2 w-full">
-                <div class="mb-2 text-lg font-semibold">视尔信息科技有限公司</div>
-                <div class="mb-2 text-sm font-semibold text-word-100 dark:text-word-500">
+            <div class="job">
+                <div class="job-title">视尔信息科技有限公司</div>
+                <div class="job-period">
                     2022.02 - 至今
                 </div>
-                <div class="text-sm text-word-100 dark:text-word-500">
+                <div class="job-description">
                     "工作内容：参与公司的主要平台开发与维护，主导平台的前端开发。参与平台的后端新功能开发以及维护。负责公司内部测试服务器以及线上服务器的运维部署工作。负责公司内部 GitLab 的维护以及 CI 搭建。独立开发公司内部工具。"
                 </div>
             </div>
-            <div class="mb-2 w-full">
-                <div class="mb-2 text-lg font-semibold">浙深供应链</div>
-                <div class="mb-2 text-sm font-semibold text-word-100 dark:text-word-500">
+            <div class="job">
+                <div class="job-title">浙深供应链</div>
+                <div class="job-period">
                     2021.04 - 2021.09
                 </div>
-                <div class="text-sm text-word-100 dark:text-word-500">
+                <div class="job-description">
                     "工作内容：参与公司主要产品的模块开发，主导 B 端供应链系统的前端开发工作。同时负责公司内部的基础桌面运维。"
                 </div>
             </div>
 
-            // button title
-            <div class="flex justify-center items-center w-full">
-                <div class="h-[2px] bg-hr-100 flex-[1.1] dark:bg-hr-200"></div>
-                <div class="flex-1 mx-4">
+            <div class="experience-section">
+                <div class="section-divider"></div>
+                <div class="experience-section-title">
                     <Title>项目经验</Title>
                 </div>
-                <div class="h-[2px] bg-hr-100 flex-[1.1] dark:bg-hr-200"></div>
+                <div class="section-divider"></div>
             </div>
-            <div class="flex justify-center mb-2 w-full font-semibold text-word-100 dark:text-word-500">
+            <div class="project-company">
                 视尔信息科技有限公司 - 项目
             </div>
             <ProjectCard
