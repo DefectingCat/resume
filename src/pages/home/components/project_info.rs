@@ -15,10 +15,17 @@ pub fn ProjectInfo() -> impl IntoView {
                 <div class="section-divider"></div>
             </div>
             <div class="job">
-                <div class="job-title">视尔信息科技有限公司</div>
-                <div class="job-period">
-                    2022.02 - 至今
+                <div class="job-title">
+                    "软通动力信息技术（集团）股份有限公司"
                 </div>
+                <div class="job-period">"2025.11.05 - 2027.01.01"</div>
+                <div class="job-description">
+                    "参与 Quick Tracking、AI CGO 和营销自动化产品的前端开发与维护，开发分析看板、数字员工与技能管理、国际短信等功能，参与客户 SSO 集成。"
+                </div>
+            </div>
+            <div class="job">
+                <div class="job-title">视尔信息科技有限公司</div>
+                <div class="job-period">"2022.02 入职"</div>
                 <div class="job-description">
                     "工作内容：参与公司的主要平台开发与维护，主导平台的前端开发。参与平台的后端新功能开发以及维护。负责公司内部测试服务器以及线上服务器的运维部署工作。负责公司内部 GitLab 的维护以及 CI 搭建。独立开发公司内部工具。"
                 </div>
