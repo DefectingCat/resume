@@ -9,7 +9,7 @@ edition = "2024"
 leptos = { version = "0.8.23", features = ["csr"] }
 leptos_meta = "0.8.7"
 leptos_router = { version = "0.8.17" }
-leptos-use = "0.17.0"
+leptos-use-color-mode = "0.20.1"
 console_log = "1.1.0"
 log = "0.4.35"
 console_error_panic_hook = "0.1"

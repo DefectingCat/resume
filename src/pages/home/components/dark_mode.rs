@@ -1,5 +1,5 @@
 use leptos::prelude::*;
-use leptos_use::ColorMode;
+use leptos_use_color_mode::ColorMode;
 
 #[component]
 pub fn DarkMode() -> impl IntoView {

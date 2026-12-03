@@ -4,7 +4,7 @@ use leptos_router::{
     StaticSegment,
     components::{Route, Router, Routes},
 };
-use leptos_use::{UseColorModeOptions, UseColorModeReturn, use_color_mode_with_options};
+use leptos_use_color_mode::{UseColorModeOptions, UseColorModeReturn, use_color_mode_with_options};
 use wasm_bindgen::prelude::*;
 
 use crate::{consts::COLOR_MODE, pages::home::Home};
