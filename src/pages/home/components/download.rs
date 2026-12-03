@@ -16,21 +16,14 @@ pub fn Download() -> impl IntoView {
     view! {
         <button
             type="button"
-            class="resume-button download-button"
-            id="menu-button"
-            aria-expanded="true"
-            aria-haspopup="true"
+            class="download-button"
             on:click=move |_| {
                 download_img_action.dispatch(());
             }
             disabled=move || download_loading
+            aria-busy=move || download_loading.get().to_string()
         >
-            Download
-            <img
-                alt="loading"
-                src="/public/svg/loading.svg"
-                class="download-spinner"
-            />
+            {move || if download_loading.get() { "生成中…" } else { "下载 PDF" }}
         </button>
     }
 }

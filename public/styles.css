@@ -10,15 +10,14 @@
     --category-background: #cfffd9;
 
     --control-background: #fff;
-    --control-text: oklch(21% 0.034 264.665);
-    --control-border: oklch(87.2% 0.01 258.338);
-    --control-hover: oklch(98.5% 0.002 247.839);
-    --control-disabled: oklch(96.7% 0.003 264.542);
-    --menu-border: rgb(0 0 0 / 5%);
-    --menu-text: oklch(37.3% 0.034 259.733);
-    --menu-selected: var(--control-disabled);
-    --menu-hover-text: var(--control-text);
-    --control-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --control-text: #28364f;
+    --control-muted: #515f75;
+    --control-border: #cdd5e1;
+    --control-hover: #f2f5fa;
+    --control-focus: #33477c;
+    --download-background: #33477c;
+    --download-hover: #283963;
+    --download-text: #fff;
 }
 
 :root[data-theme="dark"] {
@@ -31,15 +30,15 @@
     --divider-color: #2b2b2b;
     --category-background: #888eb3;
 
-    --control-background: #232626;
-    --control-text: var(--profile-text);
-    --control-border: oklch(44.6% 0.03 256.802);
-    --control-hover: var(--profile-background);
-    --control-disabled: oklch(27.8% 0.033 256.848);
-    --menu-border: var(--control-border);
-    --menu-text: var(--control-text);
-    --menu-selected: var(--control-hover);
-    --menu-hover-text: var(--profile-muted-text);
+    --control-background: #242c37;
+    --control-text: #e3e9f4;
+    --control-muted: #adb9cb;
+    --control-border: #4f5d72;
+    --control-hover: #2e3949;
+    --control-focus: #bacbf6;
+    --download-background: #bacbf6;
+    --download-hover: #d0dcfa;
+    --download-text: #17253e;
 
     background-color: var(--resume-background);
 }
@@ -110,6 +109,7 @@ button {
 }
 
 .resume {
+    align-items: center;
     height: 100%;
 }
 
@@ -228,9 +228,7 @@ button {
 .profile-list,
 .job-period,
 .job-description,
-.project-card,
-.resume-button,
-.theme-option {
+.project-card {
     font-size: 0.875rem;
     line-height: calc(1.25 / 0.875);
 }
@@ -357,142 +355,121 @@ button {
 }
 
 .resume-controls {
-    position: relative;
-    z-index: 50;
-    display: inline-block;
-    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 72rem;
+    padding: 0.75rem 1rem;
 }
 
 .theme-control {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: var(--control-muted);
 }
 
-.resume-button {
-    display: inline-flex;
-    justify-content: center;
-    column-gap: 0.375rem;
-    width: 100%;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.375rem;
-    background-color: var(--control-background);
-    color: var(--control-text);
-    box-shadow: inset 0 0 0 1px var(--control-border), 0 1px 2px rgb(0 0 0 / 5%);
+.theme-label {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.theme-control::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0.875rem;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.125rem) rotate(45deg);
+    pointer-events: none;
+}
+
+.theme-select,
+.download-button {
+    min-height: 2.75rem;
+    border-radius: 9999px;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25;
     font-weight: 600;
     cursor: pointer;
-    transition: all var(--control-transition);
+}
+
+.theme-select {
+    appearance: none;
+    padding-block: 0.5rem;
+    padding-inline: 3rem 1.875rem;
+    border: 1px solid var(--control-border);
+    background-color: var(--control-background);
+    color: var(--control-text);
+    color-scheme: light;
+}
+
+[data-theme="dark"] .theme-select {
+    color-scheme: dark;
 }
 
 .download-button {
-    align-items: center;
+    min-width: 6.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    background-color: var(--download-background);
+    color: var(--download-text);
 }
 
 .download-button:disabled {
-    background-color: var(--control-disabled);
-    cursor: not-allowed;
+    opacity: 0.7;
+    cursor: wait;
 }
 
-.download-spinner {
-    width: 0;
-    height: 1rem;
-    transition: width var(--control-transition);
-}
-
-.download-button:disabled .download-spinner {
-    width: 1rem;
-}
-
-.theme-arrow {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-right: -0.25rem;
-    color: oklch(70.7% 0.022 261.325);
-}
-
-.theme-menu {
-    position: absolute;
-    right: 0;
-    z-index: 10;
-    width: 100%;
-    margin-top: 0.5rem;
-    border-radius: 0.375rem;
-    background-color: var(--control-background);
-    box-shadow: 0 0 0 1px var(--menu-border), 0 10px 15px -3px rgb(0 0 0 / 10%),
-        0 4px 6px -4px rgb(0 0 0 / 10%);
-    transform-origin: top right;
-    scale: 0.95;
-    opacity: 0;
-    pointer-events: none;
-    transition-property: opacity, scale, background-color, color, box-shadow;
-    transition-duration: 100ms;
-    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-}
-
-[data-theme="dark"] .theme-menu {
-    color: var(--menu-text);
-}
-
-.theme-menu.is-open {
-    scale: 1;
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.theme-options {
-    padding-block: 0.25rem;
-}
-
-.theme-option {
-    display: block;
-    padding: 0.5rem 1rem;
-    color: var(--menu-text);
-    text-decoration: none;
-    transition: all var(--control-transition);
-}
-
-.theme-option.is-selected {
-    background-color: var(--menu-selected);
-    color: var(--control-text);
-}
-
-.theme-menu:focus,
-.theme-option.is-selected {
-    outline: none;
+.theme-select:focus-visible,
+.download-button:focus-visible {
+    outline: 2px solid var(--control-focus);
+    outline-offset: 2px;
 }
 
 @media (hover: hover) {
-    .resume-button:not(:disabled):hover {
+    .theme-select:hover {
         background-color: var(--control-hover);
     }
 
-    .theme-option:hover {
-        background-color: var(--menu-selected);
-        color: var(--menu-hover-text);
-        outline: none;
+    .download-button:not(:disabled):hover {
+        background-color: var(--download-hover);
     }
 }
 
 @media (forced-colors: active) {
-    .theme-menu:focus,
-    .theme-option.is-selected,
-    .theme-option:hover {
-        outline: 2px solid transparent;
-        outline-offset: 2px;
+    .download-button {
+        border-color: ButtonText;
+    }
+}
+
+@media print {
+    .resume-controls {
+        display: none;
     }
 }
 
 @media (min-width: 40rem) {
-    .resume,
+    .resume {
+        padding-block: 1rem 2rem;
+    }
+
     .resume-content {
         flex-direction: row;
-    }
-
-    .resume {
-        justify-content: center;
-        padding-block: 2rem;
-    }
-
-    .resume-content {
         max-width: 72rem;
+    }
+
+    .resume-controls {
+        padding-block-start: 0;
     }
 
     .profile-panel {
@@ -501,17 +478,6 @@ button {
 
     .experience-panel {
         width: calc(200% / 3);
-    }
-
-    .resume-controls {
-        position: fixed;
-        top: 2.5rem;
-        left: 2.5rem;
-        display: flex;
-    }
-
-    .theme-control {
-        margin-right: 0.5rem;
     }
 
     .project-category {

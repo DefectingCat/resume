@@ -11,6 +11,15 @@ pub fn Home() -> impl IntoView {
     view! {
         <Title text="RUA" />
         <main class="resume">
+            <div
+                class="resume-controls"
+                role="group"
+                aria-label="简历工具"
+                data-html2canvas-ignore=""
+            >
+                <DarkMode />
+                <Download />
+            </div>
             <div class="resume-content" id="content">
                 <div class="profile-panel">
                     <PersonInfo />
@@ -18,10 +27,6 @@ pub fn Home() -> impl IntoView {
                 <div class="experience-panel">
                     <ProjectInfo />
                 </div>
-            </div>
-            <div class="resume-controls">
-                <DarkMode />
-                <Download />
             </div>
         </main>
     }
