@@ -8,7 +8,6 @@ edition = "2024"
 [dependencies]
 leptos = { version = "0.8.23", features = ["csr"] }
 leptos_meta = "0.8.7"
-leptos_router = { version = "0.8.17" }
 leptos-use-color-mode = "0.20.1"
 console_log = "1.1.0"
 log = "0.4.35"
@@ -26,5 +25,5 @@ lto = true        # Enables link-time-optimizations.
 panic = "abort"   # Higher performance by disabling panic handlers.
 strip = "debuginfo" # Preserve Wasm feature metadata for post-link tools.
 # trim-paths = "all" # Removes potentially privileged information from your binaries.
-opt-level = "s"
+opt-level = "z"
 # rustflags = ["-Cdebuginfo=0", "-Z", "threads=8"]

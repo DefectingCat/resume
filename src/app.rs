@@ -1,9 +1,5 @@
-use leptos::prelude::*;
+use leptos::{either::Either, prelude::*};
 use leptos_meta::*;
-use leptos_router::{
-    StaticSegment,
-    components::{Route, Router, Routes},
-};
 use leptos_use_color_mode::{UseColorModeOptions, UseColorModeReturn, use_color_mode_with_options};
 use wasm_bindgen::prelude::*;
 
@@ -28,11 +24,9 @@ pub fn App() -> impl IntoView {
     );
     provide_context((mode, set_mode));
 
-    view! {
-        <Router>
-            <Routes fallback=|| "Page not found.">
-                <Route path=StaticSegment("") view=Home />
-            </Routes>
-        </Router>
+    if matches!(location().pathname().as_deref(), Ok("" | "/")) {
+        Either::Left(view! { <Home /> })
+    } else {
+        Either::Right("Page not found.")
     }
 }
